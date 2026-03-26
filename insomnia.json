@@ -1,0 +1,523 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-03-26T12:10:44.476Z",
+  "__export_source": "backend-aula",
+  "resources": [
+    {
+      "_id": "wrk_backend",
+      "_type": "workspace",
+      "name": "Backend Aula"
+    },
+    {
+      "_id": "fld_aegis",
+      "_type": "request_group",
+      "parentId": "wrk_backend",
+      "name": "aegis"
+    },
+    {
+      "_id": "fld_Agente",
+      "_type": "request_group",
+      "parentId": "fld_aegis",
+      "name": "Agente"
+    },
+    {
+      "_id": "req_Agente_GET_ALL",
+      "_type": "request",
+      "parentId": "fld_Agente",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "name": "Listar",
+      "method": "GET",
+      "url": "http://localhost:3000/agente/listar"
+    },
+    {
+      "_id": "req_Agente_GET_ID",
+      "_type": "request",
+      "parentId": "fld_Agente",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "name": "Buscar",
+      "method": "GET",
+      "url": "http://localhost:3000/agente/buscar/:id"
+    },
+    {
+      "_id": "req_Agente_POST",
+      "_type": "request",
+      "parentId": "fld_Agente",
+      "name": "Cadastrar",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "method": "POST",
+      "url": "http://localhost:3000/agente/cadastrar",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"string\",\n  \"registroProfissional\": \"string\",\n  \"especialidade\": \"string\",\n  \"senhaHash\": \"string\",\n  \"biometriaHabilitada\": true,\n  \"ultimoLogin\": \"2026-03-26T12:10:44.474Z\"\n}"
+      }
+    },
+    {
+      "_id": "req_Agente_PUT",
+      "_type": "request",
+      "parentId": "fld_Agente",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "name": "Atualizar",
+      "method": "PUT",
+      "url": "http://localhost:3000/agente/atualizar/:id",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"string\",\n  \"registroProfissional\": \"string\",\n  \"especialidade\": \"string\",\n  \"senhaHash\": \"string\",\n  \"biometriaHabilitada\": true,\n  \"ultimoLogin\": \"2026-03-26T12:10:44.474Z\"\n}"
+      }
+    },
+    {
+      "_id": "req_Agente_DELETE",
+      "_type": "request",
+      "parentId": "fld_Agente",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "name": "Excluir",
+      "method": "DELETE",
+      "url": "http://localhost:3000/agente/excluir/:id"
+    },
+    {
+      "_id": "fld_Paciente",
+      "_type": "request_group",
+      "parentId": "fld_aegis",
+      "name": "Paciente"
+    },
+    {
+      "_id": "req_Paciente_GET_ALL",
+      "_type": "request",
+      "parentId": "fld_Paciente",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "name": "Listar",
+      "method": "GET",
+      "url": "http://localhost:3000/paciente/listar"
+    },
+    {
+      "_id": "req_Paciente_GET_ID",
+      "_type": "request",
+      "parentId": "fld_Paciente",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "name": "Buscar",
+      "method": "GET",
+      "url": "http://localhost:3000/paciente/buscar/:id"
+    },
+    {
+      "_id": "req_Paciente_POST",
+      "_type": "request",
+      "parentId": "fld_Paciente",
+      "name": "Cadastrar",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "method": "POST",
+      "url": "http://localhost:3000/paciente/cadastrar",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nomeCompleto\": \"string\",\n  \"codigoIdentificacao\": \"string\",\n  \"hashBiometrico\": \"string\",\n  \"dataNascimento\": \"2026-03-26T12:10:44.476Z\",\n  \"nacionalidade\": \"string\",\n  \"caminhoFoto\": \"string\"\n}"
+      }
+    },
+    {
+      "_id": "req_Paciente_PUT",
+      "_type": "request",
+      "parentId": "fld_Paciente",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "name": "Atualizar",
+      "method": "PUT",
+      "url": "http://localhost:3000/paciente/atualizar/:id",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nomeCompleto\": \"string\",\n  \"codigoIdentificacao\": \"string\",\n  \"hashBiometrico\": \"string\",\n  \"dataNascimento\": \"2026-03-26T12:10:44.476Z\",\n  \"nacionalidade\": \"string\",\n  \"caminhoFoto\": \"string\"\n}"
+      }
+    },
+    {
+      "_id": "req_Paciente_DELETE",
+      "_type": "request",
+      "parentId": "fld_Paciente",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "name": "Excluir",
+      "method": "DELETE",
+      "url": "http://localhost:3000/paciente/excluir/:id"
+    },
+    {
+      "_id": "fld_Prontuario",
+      "_type": "request_group",
+      "parentId": "fld_aegis",
+      "name": "Prontuario"
+    },
+    {
+      "_id": "req_Prontuario_GET_ALL",
+      "_type": "request",
+      "parentId": "fld_Prontuario",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "name": "Listar",
+      "method": "GET",
+      "url": "http://localhost:3000/prontuario/listar"
+    },
+    {
+      "_id": "req_Prontuario_GET_ID",
+      "_type": "request",
+      "parentId": "fld_Prontuario",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "name": "Buscar",
+      "method": "GET",
+      "url": "http://localhost:3000/prontuario/buscar/:id"
+    },
+    {
+      "_id": "req_Prontuario_POST",
+      "_type": "request",
+      "parentId": "fld_Prontuario",
+      "name": "Cadastrar",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "method": "POST",
+      "url": "http://localhost:3000/prontuario/cadastrar",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"dataHoraAtendimento\": \"2026-03-26T12:10:44.476Z\",\n  \"sintomas\": \"string\",\n  \"diagnostico\": \"string\",\n  \"prescricaoMedicamentosa\": \"string\",\n  \"nivelUrgencia\": 0,\n  \"caminhoAudioNota\": \"string\",\n  \"latitude\": 0,\n  \"longitude\": 0,\n  \"sincronizado\": true,\n  \"pacienteId\": \"string\",\n  \"agenteId\": \"string\"\n}"
+      }
+    },
+    {
+      "_id": "req_Prontuario_PUT",
+      "_type": "request",
+      "parentId": "fld_Prontuario",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "name": "Atualizar",
+      "method": "PUT",
+      "url": "http://localhost:3000/prontuario/atualizar/:id",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"dataHoraAtendimento\": \"2026-03-26T12:10:44.476Z\",\n  \"sintomas\": \"string\",\n  \"diagnostico\": \"string\",\n  \"prescricaoMedicamentosa\": \"string\",\n  \"nivelUrgencia\": 0,\n  \"caminhoAudioNota\": \"string\",\n  \"latitude\": 0,\n  \"longitude\": 0,\n  \"sincronizado\": true,\n  \"pacienteId\": \"string\",\n  \"agenteId\": \"string\"\n}"
+      }
+    },
+    {
+      "_id": "req_Prontuario_DELETE",
+      "_type": "request",
+      "parentId": "fld_Prontuario",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "name": "Excluir",
+      "method": "DELETE",
+      "url": "http://localhost:3000/prontuario/excluir/:id"
+    },
+    {
+      "_id": "fld_Tenda",
+      "_type": "request_group",
+      "parentId": "fld_aegis",
+      "name": "Tenda"
+    },
+    {
+      "_id": "req_Tenda_GET_ALL",
+      "_type": "request",
+      "parentId": "fld_Tenda",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "name": "Listar",
+      "method": "GET",
+      "url": "http://localhost:3000/tenda/listar"
+    },
+    {
+      "_id": "req_Tenda_GET_ID",
+      "_type": "request",
+      "parentId": "fld_Tenda",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "name": "Buscar",
+      "method": "GET",
+      "url": "http://localhost:3000/tenda/buscar/:id"
+    },
+    {
+      "_id": "req_Tenda_POST",
+      "_type": "request",
+      "parentId": "fld_Tenda",
+      "name": "Cadastrar",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "method": "POST",
+      "url": "http://localhost:3000/tenda/cadastrar",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"string\",\n  \"capacidadeMaxima\": 0,\n  \"ocupacaoAtual\": 0,\n  \"posicaoX\": 0,\n  \"posicaoY\": 0\n}"
+      }
+    },
+    {
+      "_id": "req_Tenda_PUT",
+      "_type": "request",
+      "parentId": "fld_Tenda",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "name": "Atualizar",
+      "method": "PUT",
+      "url": "http://localhost:3000/tenda/atualizar/:id",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"string\",\n  \"capacidadeMaxima\": 0,\n  \"ocupacaoAtual\": 0,\n  \"posicaoX\": 0,\n  \"posicaoY\": 0\n}"
+      }
+    },
+    {
+      "_id": "req_Tenda_DELETE",
+      "_type": "request",
+      "parentId": "fld_Tenda",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "name": "Excluir",
+      "method": "DELETE",
+      "url": "http://localhost:3000/tenda/excluir/:id"
+    },
+    {
+      "_id": "fld_DadoEpidemiologico",
+      "_type": "request_group",
+      "parentId": "fld_aegis",
+      "name": "DadoEpidemiologico"
+    },
+    {
+      "_id": "req_DadoEpidemiologico_GET_ALL",
+      "_type": "request",
+      "parentId": "fld_DadoEpidemiologico",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "name": "Listar",
+      "method": "GET",
+      "url": "http://localhost:3000/dadoepidemiologico/listar"
+    },
+    {
+      "_id": "req_DadoEpidemiologico_GET_ID",
+      "_type": "request",
+      "parentId": "fld_DadoEpidemiologico",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "name": "Buscar",
+      "method": "GET",
+      "url": "http://localhost:3000/dadoepidemiologico/buscar/:id"
+    },
+    {
+      "_id": "req_DadoEpidemiologico_POST",
+      "_type": "request",
+      "parentId": "fld_DadoEpidemiologico",
+      "name": "Cadastrar",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "method": "POST",
+      "url": "http://localhost:3000/dadoepidemiologico/cadastrar",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nomeDoenca\": \"string\",\n  \"totalCasos\": 0,\n  \"indiceGravidade\": 0,\n  \"taxaTransmissao\": 0,\n  \"dataReferencia\": \"2026-03-26T12:10:44.476Z\"\n}"
+      }
+    },
+    {
+      "_id": "req_DadoEpidemiologico_PUT",
+      "_type": "request",
+      "parentId": "fld_DadoEpidemiologico",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "name": "Atualizar",
+      "method": "PUT",
+      "url": "http://localhost:3000/dadoepidemiologico/atualizar/:id",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nomeDoenca\": \"string\",\n  \"totalCasos\": 0,\n  \"indiceGravidade\": 0,\n  \"taxaTransmissao\": 0,\n  \"dataReferencia\": \"2026-03-26T12:10:44.476Z\"\n}"
+      }
+    },
+    {
+      "_id": "req_DadoEpidemiologico_DELETE",
+      "_type": "request",
+      "parentId": "fld_DadoEpidemiologico",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "name": "Excluir",
+      "method": "DELETE",
+      "url": "http://localhost:3000/dadoepidemiologico/excluir/:id"
+    },
+    {
+      "_id": "fld_AlertaSeguranca",
+      "_type": "request_group",
+      "parentId": "fld_aegis",
+      "name": "AlertaSeguranca"
+    },
+    {
+      "_id": "req_AlertaSeguranca_GET_ALL",
+      "_type": "request",
+      "parentId": "fld_AlertaSeguranca",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "name": "Listar",
+      "method": "GET",
+      "url": "http://localhost:3000/alertaseguranca/listar"
+    },
+    {
+      "_id": "req_AlertaSeguranca_GET_ID",
+      "_type": "request",
+      "parentId": "fld_AlertaSeguranca",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "name": "Buscar",
+      "method": "GET",
+      "url": "http://localhost:3000/alertaseguranca/buscar/:id"
+    },
+    {
+      "_id": "req_AlertaSeguranca_POST",
+      "_type": "request",
+      "parentId": "fld_AlertaSeguranca",
+      "name": "Cadastrar",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "method": "POST",
+      "url": "http://localhost:3000/alertaseguranca/cadastrar",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"latitude\": 0,\n  \"longitude\": 0,\n  \"dataHora\": \"2026-03-26T12:10:44.476Z\",\n  \"resolvido\": true,\n  \"codigoMorseEnviado\": true,\n  \"agenteId\": \"string\"\n}"
+      }
+    },
+    {
+      "_id": "req_AlertaSeguranca_PUT",
+      "_type": "request",
+      "parentId": "fld_AlertaSeguranca",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "name": "Atualizar",
+      "method": "PUT",
+      "url": "http://localhost:3000/alertaseguranca/atualizar/:id",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"latitude\": 0,\n  \"longitude\": 0,\n  \"dataHora\": \"2026-03-26T12:10:44.476Z\",\n  \"resolvido\": true,\n  \"codigoMorseEnviado\": true,\n  \"agenteId\": \"string\"\n}"
+      }
+    },
+    {
+      "_id": "req_AlertaSeguranca_DELETE",
+      "_type": "request",
+      "parentId": "fld_AlertaSeguranca",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "name": "Excluir",
+      "method": "DELETE",
+      "url": "http://localhost:3000/alertaseguranca/excluir/:id"
+    }
+  ]
+}

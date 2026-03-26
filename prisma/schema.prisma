@@ -1,0 +1,140 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Agente {
+  id                   String       @id @default(uuid())
+  nome                 String
+  registroProfissional String       @unique
+  funcao               FuncaoAgente
+  especialidade        String?
+  senhaHash            String
+  biometriaHabilitada  Boolean      @default(false)
+  ultimoLogin          DateTime?
+
+  prontuarios Prontuario[]
+  alertas     AlertaSeguranca[]
+
+  @@map("agentes")
+}
+
+model Paciente {
+  id                  String      @id @default(uuid())
+  nomeCompleto        String
+  codigoIdentificacao String      @unique
+  hashBiometrico      String?     @db.Text
+  genero              Genero      @default(DESCONHECIDO)
+  dataNascimento      DateTime
+  nacionalidade       String
+  statusSaude         StatusSaude @default(ESTAVEL)
+  caminhoFoto         String?
+
+  prontuarios Prontuario[]
+
+  @@map("pacientes")
+}
+
+model Prontuario {
+  id                      String   @id @default(uuid())
+  dataHoraAtendimento     DateTime @default(now())
+  sintomas                String   @db.Text
+  diagnostico             String   @db.Text
+  prescricaoMedicamentosa String   @db.Text
+  nivelUrgencia           Int
+  caminhoAudioNota        String?
+
+  latitude  Float
+  longitude Float
+
+  sincronizado Boolean @default(false)
+
+  pacienteId String
+  paciente   Paciente @relation(fields: [pacienteId], references: [id])
+  agenteId   String
+  agente     Agente   @relation(fields: [agenteId], references: [id])
+
+  @@map("prontuarios")
+}
+
+model Tenda {
+  id               String    @id @default(uuid())
+  nome             String
+  tipo             TipoTenda
+  capacidadeMaxima Int
+  ocupacaoAtual    Int       @default(0)
+
+  posicaoX Float
+  posicaoY Float
+
+  @@map("tendas")
+}
+
+model DadoEpidemiologico {
+  id              String   @id @default(uuid())
+  nomeDoenca      String
+  totalCasos      Int
+  indiceGravidade Float
+  taxaTransmissao Float
+  dataReferencia  DateTime @default(now())
+
+  @@map("dados_epidemiologicos")
+}
+
+model AlertaSeguranca {
+  id                 String     @id @default(uuid())
+  tipoAlerta         TipoAlerta
+  latitude           Float
+  longitude          Float
+  dataHora           DateTime   @default(now())
+  resolvido          Boolean    @default(false)
+  codigoMorseEnviado Boolean    @default(false)
+
+  agenteId String
+  agente   Agente @relation(fields: [agenteId], references: [id])
+
+  @@map("alertas_seguranca")
+}
+
+
+enum FuncaoAgente {
+  MEDICO
+  AGENTE_CAMPO
+  COORDENADOR_BASE
+}
+
+enum Genero {
+  MASCULINO
+  FEMININO
+  OUTRO
+  DESCONHECIDO
+}
+
+enum StatusSaude {
+  CRITICO
+  ESTAVEL
+  EM_TRATAMENTO
+  ALTA
+}
+
+enum TipoTenda {
+  MEDICA
+  SUPRIMENTOS
+  ALOJAMENTO
+  COMANDO
+}
+
+enum TipoAlerta {
+  QUEDA_DETECTADA
+  SOS_MANUAL
+  INVASAO_AREA
+}
